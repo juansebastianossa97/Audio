@@ -1,0 +1,25 @@
+backend/.venv/
+backend/data/
+__pycache__/
+.pytest_cache/
+app/node_modules/
+app/.expo/
+app/dist/
+.DS_Store
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Archivos de Python
+*.pyc
+*.pyo
+*.egg-info/
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos temporales
+*.log
