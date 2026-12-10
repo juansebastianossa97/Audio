@@ -23,3 +23,9 @@ venv/
 
 # Archivos temporales
 *.log
+
+# Optional local neural voice lab
+backend/.venv-kokoro/
+backend/models/
+backend/voice-data/
+backend/.voice-test-data/

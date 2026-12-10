@@ -36,6 +36,8 @@ def db():
 
 
 def initialize():
+    from . import narrations
+    narrations.backup(ROOT)
     with db() as con:
         con.executescript('''
         CREATE TABLE IF NOT EXISTS exports(
@@ -53,6 +55,10 @@ def initialize():
         if 'pdf_page' not in columns:
             con.execute('ALTER TABLE pages ADD COLUMN pdf_page INTEGER')
         con.execute("UPDATE pages SET status='error', error='Trabajo interrumpido al reiniciar. Reintenta esta página.' WHERE status='processing'")
+
+    narrations.migrate()
+    from .offline import migrate as migrate_offline
+    migrate_offline()
 
 @asynccontextmanager
 async def lifespan(app):
@@ -307,3 +313,20 @@ def export_status(id: str):
         if not row:
             raise HTTPException(404, 'Exportación no encontrada')
         return dict(row)
+
+# Optional voice comparison; leaves book narration and library untouched.
+from .voice_lab import app as voice_lab_app
+app.mount("/voices", voice_lab_app)
+
+from .narrations import router as narration_router
+app.include_router(narration_router)
+
+# One local server: library, player, original API and voice comparison.
+from fastapi.responses import RedirectResponse
+@app.get('/')
+def home():
+    return RedirectResponse('/web/')
+app.mount('/web', StaticFiles(directory=Path(__file__).parent / 'web', html=True), name='web')
+
+from .offline import router as offline_router
+app.include_router(offline_router)

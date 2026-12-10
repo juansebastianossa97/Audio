@@ -1,3 +1,16 @@
+# AudioLibro: versión web local
+
+Para biblioteca, narración con **Dora a 1,05×**, progreso de escucha y laboratorio de voces:
+
+```sh
+cd ~/Developer/AudioLibro
+./iniciar-audiolibro.command
+```
+
+Abre http://127.0.0.1:8001/web/. Consulta [NARRACION-Y-PROGRESO.md](NARRACION-Y-PROGRESO.md) para el flujo actual, migración, API y límites; [VOCES.md](VOCES.md) conserva la instalación de Kokoro y la comparación de voces.
+
+---
+
 # AudioLibro
 
 Primera versión personal para iPhone + Mac en la misma Wi-Fi, sin cuentas ni API de pago. Fotos → OCR → revisión y aprobación explícita → voz local → reproducción. La app guarda capturas pendientes y el marcador de escucha en el iPhone; el Mac conserva la biblioteca completa.
@@ -145,3 +158,11 @@ Los archivos locales están en el directorio de documentos de la app, no en cach
 Descarga un libro corto, guarda una copia en **En mi iPhone**, apaga el backend y activa modo avión. Comprueba reproducción desde Archivos; con AudioLibro ya cargado, abre Descargas y prueba reproducir/pausar, ±15 segundos y retomar el marcador. Cancela una descarga para confirmar que no aparece como completada; reconecta y repítela. Las pruebas automatizadas del backend verifican orden, rechazo de libros incompletos, reutilización, cambios de versión, reintentos y conversión M4A real. El selector de compartir y la reproducción física del iPhone requieren comprobación en el dispositivo.
 
 Verificación de la descarga/exportación: **9 pruebas del backend aprobadas**, incluyendo codificación y decodificación M4A con las herramientas reales de macOS. TypeScript, lint y exportación del bundle iOS aprobados. La prueba de códecs debe ejecutarse desde Terminal normal, con acceso a los servicios de audio de macOS; dentro de un sandbox pueden aparecer como no disponibles. Sigue pendiente la prueba física de descarga, compartir y reproducción en modo avión en el iPhone. Al restaurar dependencias, npm reportó 26 avisos de seguridad transitivos (11 moderados y 15 altos); no se aplicaron cambios mayores automáticos a la versión de Expo.
+
+## Comparar Paulina y Kokoro (web local)
+
+La prueba de voces es opcional y no cambia la narración de los libros. Consulta [VOCES.md](VOCES.md) para instalación, arquitectura, límites y verificación. Con el entorno preparado, ejecuta `./iniciar-voces.command` y abre http://127.0.0.1:8001.
+
+## Biblioteca offline en iPhone
+
+La nueva biblioteca descarga M4A y manifiestos a Documents y conserva el progreso sin el Mac. Instalación, arquitectura, sincronización y pruebas: [IPHONE-OFFLINE.md](IPHONE-OFFLINE.md). Para abrir la app sin Metro se necesita un build iOS Release, no depender de Expo Go.
